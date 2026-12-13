@@ -430,3 +430,13 @@ def test_out_of_scope_reason_in_report(tmp_path):
     reasons = [i["reason"] for i in json.loads((EXAMPLE / "assessment.json").read_text(encoding="utf-8"))["items"] if i.get("reason")]
     cells = {c.value for row in load_workbook(out).active.iter_rows() for c in row}
     assert reasons and all(x in cells for x in reasons)
+
+
+def test_hosted_demo_builds(tmp_path):
+    out = tmp_path / "site.html"
+    site = json.dumps({"demo_text": "demo", "other": {"title": "t", "text": "x", "href": "water.html"}})
+    r = run(SCRIPTS / "build_studio.py", "--assessment", EXAMPLE / "assessment.json", "--points", EXAMPLE / "points.json",
+            "--site", site, "--out", out)
+    assert r.returncode == 0, r.stdout + r.stderr
+    blob = re.search(r'<script type="application/json" id="pp-data">(.*?)</script>', out.read_text(encoding="utf-8"), re.S).group(1)
+    assert json.loads(blob)["site"]["other"]["href"] == "water.html"

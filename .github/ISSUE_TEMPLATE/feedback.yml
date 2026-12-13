@@ -1,0 +1,44 @@
+name: Feedback
+description: Tell us what worked, what broke, or what is missing
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying PointProof. Please do not paste client points lists, tag names or project names here.
+        If a list did not parse or match, describe its layout (column headers, naming style) or share a small made-up sample.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you use it?
+      options: [Studio in the browser, Agent skill (Claude Code, Codex, Cursor...), Python scripts]
+    validations: {required: true}
+  - type: dropdown
+    id: source
+    attributes:
+      label: Points source
+      options: [CSV or Excel list, PDF table, Historian / PI tag export, BACnet EDE, Brick, Project Haystack, OPC UA, Other]
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options: [Buildings, Water, Utilities and energy, Industrial, Data centres, Other]
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked
+  - type: textarea
+    id: broke
+    attributes:
+      label: What broke or looked wrong
+      description: e.g. a column not detected, a point matched to the wrong use case, a use case that should be ready but is blocked
+  - type: textarea
+    id: missing
+    attributes:
+      label: What is missing
+      description: A use case, a data source, an output you need
+  - type: dropdown
+    id: again
+    attributes:
+      label: Would you use it again?
+      options: [Yes, Maybe, No]

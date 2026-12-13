@@ -75,6 +75,7 @@ pytest -v
 ### 4. Code Standards
 - Keep scripts lean, dependency-light, and fast.
 - New point readers go in `scripts/adapters.py`, with a small fictional sample in `examples/formats/` and a test.
+- After changing the studio template, the library or the examples, run `python tools/build_site.py` to rebuild the hosted demo in `docs/`.
 - Matching rules live in two places, `scripts/match_usecases.py` and the studio template (`assets/studio_template.html`); change both together.
 - Ensure all file path outputs automatically create missing parent directories.
 - Maintain backward compatibility with existing `assessment.json` and `points.json` schemas.

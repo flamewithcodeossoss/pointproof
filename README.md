@@ -17,6 +17,8 @@
 
 Give it a site's points list in almost any format (BMS or SCADA schedules, historian tag exports, BACnet EDE, Brick, Project Haystack, OPC UA) and a list of AI requirements from a tender or RFP. PointProof decides what can really be delivered, picks the simplest defensible method, binds every requirement to exact points from the client's own list, and refuses to let an invented point through. You review the result in an interactive studio and hand over an Excel proof sheet.
 
+**[Try it in your browser](https://flamewithcodeossoss.github.io/pointproof/)**: no install, your files stay on your machine.
+
 [Why PointProof?](#why-pointproof) • [How It Works](#how-it-works) • [Quickstart](#quickstart) • [Studio](#pointproof-studio) • [Method Ladder](#the-method-ladder) • [Use-Case Library](#built-in-use-case-library) • [CLI Reference](#cli-reference) • [Walkthrough](#example-walkthrough-northgate-office-campus) • [Contributing](#contributing)
 
 </div>
@@ -260,7 +262,7 @@ python $S/build_studio.py --assessment $E/assessment.json --points points.json -
 python $S/build_report.py $E/assessment.json points.json --out PointProof_report.xlsx
 ```
 
-No install needed to try the studio: open `examples/office-campus/studio.html` or `examples/water-network/studio.html` in a browser.
+No install needed to try the studio: open the [hosted demo](https://flamewithcodeossoss.github.io/pointproof/), or `examples/office-campus/studio.html` in a browser.
 
 ---
 
@@ -292,6 +294,8 @@ A single HTML file, built from an assessment and a points list, that runs in any
 | **Architecture** | A diagram generated from the applicable items: sources with points used, engines per method, approval flow |
 | **Points** | Every point, which requirement uses it, and points used per system |
 | **Gaps** | Proof errors, missing data and capacity overflow |
+
+Try it at **[flamewithcodeossoss.github.io/pointproof](https://flamewithcodeossoss.github.io/pointproof/)**: explore a demo or start from your own points list. Files are read in the browser only; nothing is uploaded.
 
 The side panel sets the delivery policy (rungs above it are flagged) and a team capacity. Drop a new points file onto the page (CSV, tag export, EDE, Haystack JSON, OPC UA NodeSet or `points.json`) to re-check everything against it. Export `assessment.json` (feed it back to `validate.py`), Excel, CSV, a PDF report, or the studio itself with your changes. Edits stay in your browser until you export.
 
